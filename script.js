@@ -13,7 +13,26 @@
     btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
   }
 
+  function ensureToggleButton() {
+    if (document.getElementById("theme-toggle")) return;
+    const nav = document.querySelector(".site-nav");
+    if (!nav) return;
+    const btn = document.createElement("button");
+    btn.id = "theme-toggle";
+    btn.className = "theme-toggle";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Switch theme");
+    btn.textContent = "🌙";
+    const navToggle = document.getElementById("nav-toggle");
+    if (navToggle) {
+      nav.insertBefore(btn, navToggle);
+    } else {
+      nav.prepend(btn);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    ensureToggleButton();
     updateToggleIcon(root.getAttribute("data-theme"));
 
     const btn = document.getElementById("theme-toggle");
