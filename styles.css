@@ -193,6 +193,33 @@ a { color: var(--blue); }
 .hero img { width: 100%; height: auto; display: block; }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
+/* Trust bar */
+.trust-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.trust-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+.trust-item strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+.trust-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
 /* Buttons */
 .btn {
   display: inline-block;
@@ -242,6 +269,15 @@ a { color: var(--blue); }
   box-shadow: var(--shadow-hover);
 }
 .card .checklist { margin-bottom: 0; }
+.card .more {
+  display: inline-block;
+  margin-top: 0.85rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.card .more:hover { text-decoration: underline; }
 .grid-3 > :nth-child(3n+1), .grid-2 > :nth-child(4n+1), .grid-2 > :nth-child(4n+4) { --accent: var(--neon); }
 .grid-3 > :nth-child(3n+2), .grid-2 > :nth-child(4n+2) { --accent: var(--blue); }
 .grid-3 > :nth-child(3n+3), .grid-2 > :nth-child(4n+3) { --accent: var(--violet); }
@@ -516,6 +552,7 @@ a.card-link:hover .more { text-decoration: underline; }
 /* Responsive */
 @media (max-width: 980px) {
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .trust-bar { grid-template-columns: repeat(2, 1fr); }
   .hero { grid-template-columns: 1fr; text-align: center; }
   .hero p { margin: 0 auto 1.5rem; }
   .hero-actions { justify-content: center; }
@@ -524,6 +561,7 @@ a.card-link:hover .more { text-decoration: underline; }
 }
 @media (max-width: 760px) {
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .trust-bar { grid-template-columns: 1fr; }
   .split, .form-layout, .offices { grid-template-columns: 1fr; }
   .split.reverse .media { order: 0; }
   .hero { padding: 2rem 1rem; }
