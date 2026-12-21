@@ -1,3 +1,33 @@
+// Theme toggle
+(function () {
+  const root = document.documentElement;
+  const stored = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const initial = stored || (prefersDark ? "dark" : "light");
+  root.setAttribute("data-theme", initial);
+
+  function updateToggleIcon(theme) {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateToggleIcon(root.getAttribute("data-theme"));
+
+    const btn = document.getElementById("theme-toggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        updateToggleIcon(next);
+      });
+    }
+  });
+})();
+
 // Toggle nav menu on mobile
 const navToggle = document.getElementById("nav-toggle");
 const navLinks = document.getElementById("nav-links");

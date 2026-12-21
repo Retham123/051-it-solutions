@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.0 - Light theme redesign
+- Converted site to a clean light theme as the default
+- Soft white/off-white surfaces with refined shadows
+- Adjusted accent colours for better contrast on light backgrounds
+- Added theme toggle button (light / dark) with localStorage preference
+- Respects system prefers-color-scheme on first visit
+- Updated theme-color meta tags
+- Improved form focus states and card hover elevation
+- Updated README
+
 ## v3.2 - Colour and guides update
 - Added electric blue and violet neon accents alongside neon green
 - Moved the dark base to graphite grey
@@ -23,8 +33,8 @@
 - Mobile menu now opens and closes correctly
 - Added email format check to both forms
 - Added ARIA labels and live feedback regions
-- Added custom SVG illustrations: hero, web, support, cloud, about, enquiry, contact
-- Added explanatory content on every page: why choose us, how it works, values, service detail, FAQ, next steps, offices
+- Added custom SVG illustrations
+- Added explanatory content on every page
 - Added call to action sections
 - Added page descriptions and favicon
 
